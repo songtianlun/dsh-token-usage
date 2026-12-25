@@ -1,7 +1,7 @@
 /** Browser half of `dsh-token-usage`: zero-build DSH Settings + optional left-sidebar dashboard. */
 
 window.__ModuleLoader__.load({
-  id: 'dsh-token-usage',
+  id: '@songtianlun/dsh-token-usage',
   factory(require) {
     const React = require('react')
     const h = React.createElement

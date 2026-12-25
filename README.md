@@ -1,4 +1,4 @@
-# DSH 全栈 Token 用量统计插件（`dsh-token-usage`）
+# DSH 全栈 Token 用量统计插件（`@songtianlun/dsh-token-usage`）
 
 在 [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) 中统一统计和可视化 **DSH 原生模型**（DeepSeek、Gemini、OpenAI 等）以及各类 **外部 ACP / CLI Harness**（Antigravity / `agy`、Claude Code、Codex、Pi、OpenCode、WorkBuddy、Devin 及自定义 Harness）的 Token 消耗、缓存命中率、按模型明细与每日趋势，并提供只读智能体工具 `token_usage` 供对话内直接查询。
 
@@ -43,7 +43,7 @@
 ### 方式一：从 npmjs 安装（推荐）
 
 ```bash
-dsh plugin --profile web add dsh-token-usage
+dsh plugin --profile web add @songtianlun/dsh-token-usage
 ```
 
 ### 方式二：直接从 GitHub 安装
@@ -58,7 +58,7 @@ dsh plugin --profile web add github:songtianlun/dsh-token-usage
 git clone git@github.com:songtianlun/dsh-token-usage.git
 cd dsh-token-usage
 npm pack
-dsh plugin --profile web add "$(pwd)/dsh-token-usage-1.0.0.tgz"
+dsh plugin --profile web add "$(pwd)/songtianlun-dsh-token-usage-1.0.0.tgz"
 ```
 
 ---
@@ -67,7 +67,7 @@ dsh plugin --profile web add "$(pwd)/dsh-token-usage-1.0.0.tgz"
 
 仓库已内置 [`.github/workflows/publish.yml`](.github/workflows/publish.yml)，发布前会自动执行 `npm test` 与清单校验：
 
-1. **方式 A（npm Trusted Publishing，推荐无密钥）**：在 npmjs.org 为 `dsh-token-usage` 绑定 GitHub 仓库 `songtianlun/dsh-token-usage` 与工作流 `publish.yml`。
+1. **方式 A（npm Trusted Publishing，推荐无密钥）**：在 npmjs.org 为 `@songtianlun/dsh-token-usage` 绑定 GitHub 仓库 `songtianlun/dsh-token-usage` 与工作流 `publish.yml`。
 2. **方式 B（`NPM_TOKEN` Secret）**：在 GitHub 仓库 `Settings → Secrets and variables → Actions` 中添加具备发布权限的 `NPM_TOKEN`。
 3. **触发发布**：
    - 在 GitHub 仓库 **Actions → Publish to npm → Run workflow** 手动触发（支持先勾选 `dry_run` 预检）；或

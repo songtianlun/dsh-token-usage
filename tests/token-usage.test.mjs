@@ -293,7 +293,7 @@ test('client.js registers settings section by default and dynamically toggles si
     Array,
   };
   runInNewContext(source, sandbox);
-  assert.equal(loadedModule.id, 'dsh-token-usage');
+  assert.equal(loadedModule.id, '@songtianlun/dsh-token-usage');
 
   const fakeReact = {
     createElement: (type, props, ...children) => ({ type, props, children }),
