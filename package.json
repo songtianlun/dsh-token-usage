@@ -1,0 +1,67 @@
+{
+  "name": "dsh-token-usage",
+  "version": "1.0.0",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek",
+    "deepseek-harness",
+    "dsh-plugin",
+    "token-usage",
+    "antigravity",
+    "claude-code",
+    "codex",
+    "acp"
+  ],
+  "homepage": "https://github.com/songtianlun/dsh-token-usage#readme",
+  "bugs": {
+    "url": "https://github.com/songtianlun/dsh-token-usage/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/songtianlun/dsh-token-usage.git"
+  },
+  "type": "module",
+  "description": "Unified token usage analytics in DSH for native models and external ACP/CLI harnesses (Antigravity/agy, Claude Code, Codex, Pi, OpenCode, WorkBuddy, Devin).",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./collector": "./lib/collector.js",
+    "./icon": "./icon.svg"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
