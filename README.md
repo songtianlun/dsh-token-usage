@@ -40,13 +40,19 @@
 
 ## 安装方式
 
-### 方式一：直接从 GitHub 安装（推荐）
+### 方式一：从 npmjs 安装（推荐）
+
+```bash
+dsh plugin --profile web add dsh-token-usage
+```
+
+### 方式二：直接从 GitHub 安装
 
 ```bash
 dsh plugin --profile web add github:songtianlun/dsh-token-usage
 ```
 
-### 方式二：本地打包安装
+### 方式三：本地打包安装
 
 ```bash
 git clone git@github.com:songtianlun/dsh-token-usage.git
@@ -54,6 +60,18 @@ cd dsh-token-usage
 npm pack
 dsh plugin --profile web add "$(pwd)/dsh-token-usage-1.0.0.tgz"
 ```
+
+---
+
+## 发布到 npmjs
+
+仓库已内置 [`.github/workflows/publish.yml`](.github/workflows/publish.yml)，发布前会自动执行 `npm test` 与清单校验：
+
+1. **方式 A（npm Trusted Publishing，推荐无密钥）**：在 npmjs.org 为 `dsh-token-usage` 绑定 GitHub 仓库 `songtianlun/dsh-token-usage` 与工作流 `publish.yml`。
+2. **方式 B（`NPM_TOKEN` Secret）**：在 GitHub 仓库 `Settings → Secrets and variables → Actions` 中添加具备发布权限的 `NPM_TOKEN`。
+3. **触发发布**：
+   - 在 GitHub 仓库 **Actions → Publish to npm → Run workflow** 手动触发（支持先勾选 `dry_run` 预检）；或
+   - 推送与 `package.json` 版本一致的标签，例如：`git tag v1.0.0 && git push origin v1.0.0`。
 
 安装完成后重启 DSH 服务并刷新浏览器，打开左下角 **设置 → Token 用量** 即可查看。
 
